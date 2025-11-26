@@ -4,6 +4,7 @@ import java.util.Scanner;
 
 public class Main {
     public static final String WRONG_EMAIL_ANSWER = "Неверный формат email";
+    private static final EmailList emailList = new EmailList();
 
     /* TODO:
         Пример вывода списка Email, после ввода команды LIST в консоль:
@@ -29,7 +30,17 @@ public class Main {
             }
 
             //TODO: write code here
+            String[] parts = input.split(" ", 2);
+            String command = parts[0];
 
+            switch (command) {
+                case "ADD" -> {
+                    emailList.add(parts[1]);
+                }
+                case "LIST" -> {
+                    emailList.getSortedEmails();
+                }
+            }
         }
     }
 }
